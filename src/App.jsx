@@ -1,21 +1,61 @@
-import { useRef } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
+import ChatThread from './components/ChatThread.jsx'
 import Composer from './components/Composer.jsx'
 import Greeting from './components/Greeting.jsx'
 import SnowCanvas from './components/SnowCanvas.jsx'
+import { message } from './content/message.js'
+import { useWordStream } from './hooks/useWordStream.js'
+import { isUnlockPhrase } from './lib/isUnlockPhrase.js'
 import './App.css'
 
+// idle → typing → replying → holding → finale
+const TIMED_STATES = {
+  typing: { next: 'replying', after: 1500 },
+  holding: { next: 'finale', after: 6000 },
+}
+
 export default function App() {
+  const [state, setState] = useState('idle')
+  const [question, setQuestion] = useState('')
   const ledgeRef = useRef(null)
 
+  const startHolding = useCallback(() => setState('holding'), [])
+  const words = useWordStream(message, state === 'replying', startHolding)
+
+  useEffect(() => {
+    const timed = TIMED_STATES[state]
+    if (!timed) return
+    const timer = setTimeout(() => setState(timed.next), timed.after)
+    return () => clearTimeout(timer)
+  }, [state])
+
+  function handleSend(text) {
+    if (state !== 'idle' || !isUnlockPhrase(text)) return
+    document.activeElement?.blur() // closes the phone keyboard
+    setQuestion(text.trim())
+    setState('typing')
+  }
+
+  const idle = state === 'idle'
+
   return (
-    <main className="app">
+    <main className={idle ? 'app' : 'app app-chatting'}>
       <SnowCanvas ledgeRef={ledgeRef} />
       <div className="stage">
-        <Greeting />
+        {idle ? (
+          <Greeting />
+        ) : (
+          <ChatThread
+            question={question}
+            words={words}
+            typing={state === 'typing'}
+            complete={state === 'holding' || state === 'finale'}
+          />
+        )}
       </div>
       <div className="dock">
         <div ref={ledgeRef}>
-          <Composer onSend={() => {}} />
+          <Composer onSend={handleSend} locked={!idle} />
         </div>
       </div>
       <div className="below" />
