@@ -21,6 +21,11 @@ export default function Composer({ onSend }) {
         autoComplete="off"
         enterKeyHint="send"
       />
+      <button type="submit" aria-label="Send" disabled={!value.trim()}>
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 19V5M5.5 11.5L12 5l6.5 6.5" />
+        </svg>
+      </button>
     </form>
   )
 }
