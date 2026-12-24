@@ -1,0 +1,27 @@
+.greeting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  text-align: center;
+}
+
+.greeting h1 {
+  margin: 0;
+  font-family: var(--font-greeting);
+  font-size: clamp(1.9rem, 1.3rem + 2.4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.snowflake-mark {
+  flex: none;
+  width: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
+  fill: none;
+  stroke: var(--holly);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
