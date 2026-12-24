@@ -1,0 +1,18 @@
+:root {
+  /* Colors */
+  --night: #1c1b1f;
+  --composer: #2e2c33;
+  --snow: #f1f3f7;
+  --holly: #c8453c;
+  --pine: #3f7d4e;
+  --star: #f4b42c;
+
+  /* Derived from the colors above */
+  --snow-muted: rgb(241 243 247 / 62%);
+  --snow-line: rgb(241 243 247 / 14%);
+
+  /* Fonts */
+  --font-greeting: 'Newsreader Variable', Georgia, serif;
+  --font-chat: 'Nunito Sans Variable', system-ui, sans-serif;
+  --font-drawing: 'Gochi Hand', 'Comic Sans MS', cursive;
+}
