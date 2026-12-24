@@ -18,5 +18,5 @@
 - [x] Phase 1: Chat screen
 - [x] Phase 2: Snow
 - [x] Phase 3: Unlock and reply
-- [ ] Phase 4: Finale
+- [x] Phase 4: Finale
 - [ ] Phase 5: Polish and deploy
