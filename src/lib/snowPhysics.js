@@ -26,3 +26,17 @@ export function createDrift(width) {
   )
   return { width, heights, limits }
 }
+
+// Heights ease towards their limit: about 70% deep after 4 seconds.
+const GROWTH_PER_SECOND = 0.3
+
+export function growDrift({ heights, limits }, dt) {
+  const share = 1 - Math.exp(-GROWTH_PER_SECOND * dt)
+  for (let i = 0; i < heights.length; i++) {
+    if (heights[i] < limits[i]) heights[i] += (limits[i] - heights[i]) * share
+  }
+}
+
+export function fillDrift({ heights, limits }) {
+  heights.set(limits)
+}
