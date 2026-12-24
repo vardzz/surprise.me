@@ -25,3 +25,10 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+@media (max-width: 480px) {
+  .greeting {
+    flex-direction: column;
+    padding: 0 1.25rem;
+  }
+}
