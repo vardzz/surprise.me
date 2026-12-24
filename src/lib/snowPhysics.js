@@ -50,3 +50,17 @@ export function depositSnow({ heights, limits }, x, amount) {
     heights[i] = Math.max(heights[i], Math.min(limits[i], heights[i] + added))
   }
 }
+
+// Snow slides when neighbouring columns differ by more than this.
+const STEEPEST_STEP = 3.2
+
+export function settleDrift({ heights }) {
+  for (let i = 1; i < heights.length; i++) {
+    const step = heights[i] - heights[i - 1]
+    const excess = Math.abs(step) - STEEPEST_STEP
+    if (excess <= 0) continue
+    const moved = Math.sign(step) * excess * 0.25
+    heights[i] -= moved
+    heights[i - 1] += moved
+  }
+}
