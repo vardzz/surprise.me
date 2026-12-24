@@ -24,6 +24,17 @@
 .below {
   flex: 1.15 1 0;
   min-height: calc(1.25rem + env(safe-area-inset-bottom));
+  transition: flex-grow 0.9s cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.app-chatting .below {
+  flex-grow: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .below {
+    transition: none;
+  }
 }
 
 .stage,
