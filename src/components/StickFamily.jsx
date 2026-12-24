@@ -118,6 +118,18 @@ const drawing = FIGURES.map((figure) => ({
   nameDelay: clock,
 }))
 
+const HEART = {
+  d: wobblyLine(
+    [[300, 92], [282, 72], [272, 54], [280, 40], [293, 42], [300, 56], [307, 42], [321, 39], [329, 53], [319, 72], [300, 92]],
+    51,
+    1,
+  ),
+  color: '#E8665C',
+  width: 6,
+  time: 1,
+  delay: clock + 0.3,
+}
+
 function Crayon({ stroke }) {
   return (
     <path
@@ -153,6 +165,7 @@ export default function StickFamily({ transform }) {
           </text>
         </g>
       ))}
+      <Crayon stroke={HEART} />
     </g>
   )
 }
