@@ -9,7 +9,7 @@ export default function ChatThread({ question, words, typing, complete }) {
   useLayoutEffect(() => {
     const thread = threadRef.current
     if (followRef.current) thread.scrollTop = thread.scrollHeight
-  }, [words.length])
+  }, [words.length, complete])
 
   // Stop following while she scrolls up to reread; resume near the end.
   function handleScroll() {
@@ -35,6 +35,9 @@ export default function ChatThread({ question, words, typing, complete }) {
             </p>
           )}
         </div>
+        {complete && (
+          <p className="signoff">Merry Christmas, from Jeje and Daddy Echo</p>
+        )}
       </div>
     </div>
   )
