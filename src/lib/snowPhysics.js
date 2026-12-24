@@ -64,3 +64,36 @@ export function settleDrift({ heights }) {
     heights[i - 1] += moved
   }
 }
+
+const PLOW_RADIUS = 20
+
+// Clears the snow between two pointer positions and piles some of it up ahead.
+// Returns how much snow came loose, for the caller to throw as particles.
+export function plowDrift({ heights }, fromX, toX) {
+  const left = Math.min(fromX, toX) - PLOW_RADIUS
+  const right = Math.max(fromX, toX) + PLOW_RADIUS
+  const first = Math.max(0, Math.ceil(left / COLUMN_WIDTH))
+  const last = Math.min(heights.length - 1, Math.floor(right / COLUMN_WIDTH))
+  let loose = 0
+
+  for (let i = first; i <= last; i++) {
+    const x = i * COLUMN_WIDTH
+    const depth = Math.min(x - left, right - x) / PLOW_RADIUS
+    const removed = heights[i] * clamp(depth, 0, 1)
+    heights[i] -= removed
+    loose += removed
+  }
+
+  const direction = Math.sign(toX - fromX)
+  if (direction === 0) return loose
+
+  const start = direction > 0 ? last + 1 : first - 1
+  for (let step = 0; step < 6; step++) {
+    const i = start + step * direction
+    if (i < 0 || i >= heights.length) break
+    const pushed = Math.min(loose * 0.12, MAX_DRIFT - heights[i])
+    heights[i] += pushed
+    loose -= pushed
+  }
+  return loose
+}
