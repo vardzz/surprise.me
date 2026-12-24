@@ -4,6 +4,7 @@ import {
   createDrift,
   createFlakes,
   depositSnow,
+  fillDrift,
   flingParticles,
   growDrift,
   moveFlake,
@@ -61,6 +62,7 @@ export default function SnowCanvas({ ledgeRef }) {
     let pointer = null
     let frame = 0
     let last = performance.now()
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
 
     function resize() {
       const ratio = Math.min(window.devicePixelRatio || 1, 2)
@@ -83,11 +85,16 @@ export default function SnowCanvas({ ledgeRef }) {
 
       // Measured every frame because the composer moves when the chat opens.
       const ledge = ledgeRef.current.getBoundingClientRect()
-      if (drift.width !== ledge.width) drift = createDrift(ledge.width)
+      // With reduced motion the snow has already fallen; only a push moves it.
+      const still = motionQuery.matches
+      if (drift.width !== ledge.width) {
+        drift = createDrift(ledge.width)
+        if (still) fillDrift(drift)
+      }
       growDrift(drift, dt)
       settleDrift(drift)
 
-      for (const flake of flakes) {
+      for (const flake of still ? [] : flakes) {
         moveFlake(flake, dt, now / 1000)
         const x = flake.x - ledge.left
         if (flake.lands && x > 0 && x < ledge.width) {
@@ -140,6 +147,7 @@ export default function SnowCanvas({ ledgeRef }) {
         return
       }
       const loose = plowDrift(drift, pointer.x - ledge.left, x - ledge.left)
+      if (motionQuery.matches) return
       flingParticles(particles, x, ledge.top, velocityX, velocityY, loose)
     }
 
