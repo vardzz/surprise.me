@@ -79,7 +79,7 @@ export default function App() {
             </div>
           </div>
           <div className="below" role="status">
-            {showHint && <p className="hint">Try asking: What is this?</p>}
+            {showHint && <p className="hint">Try saying: Hello</p>}
           </div>
         </main>
       )}
