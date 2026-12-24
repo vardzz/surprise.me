@@ -13,7 +13,7 @@ const LANDSCAPE = {
   floor: 560,
   glow: [350, 400],
   tree: 'translate(350 652)',
-  window: 'translate(815 125)',
+  window: 'translate(815 92)',
   family: 'translate(615 300)',
 }
 
