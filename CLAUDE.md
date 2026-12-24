@@ -15,7 +15,7 @@
 ## Progress
 
 - [x] Phase 0: Setup
-- [ ] Phase 1: Chat screen
+- [x] Phase 1: Chat screen
 - [ ] Phase 2: Snow
 - [ ] Phase 3: Unlock and reply
 - [ ] Phase 4: Finale
