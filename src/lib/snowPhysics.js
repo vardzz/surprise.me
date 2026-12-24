@@ -97,3 +97,36 @@ export function plowDrift({ heights }, fromX, toX) {
   }
   return loose
 }
+
+const between = (min, max) => min + Math.random() * (max - min)
+
+function resetFlake(flake, width, y) {
+  // Depth 0 is far away: small, faint and slow. Depth 1 is close.
+  const depth = Math.random()
+  flake.x = Math.random() * width
+  flake.y = y
+  flake.radius = 0.8 + depth * 2.1
+  flake.speed = 26 + depth * 58
+  flake.alpha = 0.25 + depth * 0.55
+  flake.sway = between(6, 20)
+  flake.phase = between(0, Math.PI * 2)
+  flake.lands = depth > 0.45
+  return flake
+}
+
+export function createFlakes(width, height) {
+  // Capped so older phones keep up.
+  const count = Math.round(clamp((width * height) / 8000, 36, 120))
+  return Array.from({ length: count }, () =>
+    resetFlake({}, width, Math.random() * height),
+  )
+}
+
+export function moveFlake(flake, dt, time) {
+  flake.y += flake.speed * dt
+  flake.x += Math.sin(time * 0.9 + flake.phase) * flake.sway * dt
+}
+
+export function recycleFlake(flake, width) {
+  resetFlake(flake, width, -6)
+}
