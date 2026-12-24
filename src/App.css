@@ -32,3 +32,8 @@
   position: relative;
   z-index: 1;
 }
+
+/* Lets a finger drag the snow instead of panning the page. Pinch still works. */
+.app {
+  touch-action: pinch-zoom;
+}
