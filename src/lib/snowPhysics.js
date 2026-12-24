@@ -40,3 +40,13 @@ export function growDrift({ heights, limits }, dt) {
 export function fillDrift({ heights, limits }) {
   heights.set(limits)
 }
+
+export function depositSnow({ heights, limits }, x, amount) {
+  const center = Math.round(x / COLUMN_WIDTH)
+  for (let offset = -2; offset <= 2; offset++) {
+    const i = center + offset
+    if (i < 0 || i >= heights.length) continue
+    const added = amount * (1 - Math.abs(offset) / 3)
+    heights[i] = Math.max(heights[i], Math.min(limits[i], heights[i] + added))
+  }
+}
