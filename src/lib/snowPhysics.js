@@ -24,6 +24,8 @@ export function createDrift(width) {
   const limits = Float32Array.from(heights, (_, i) =>
     driftLimit(Math.min(i * COLUMN_WIDTH, width), width),
   )
+  // Smooth the limits first, so a full drift is already at rest.
+  for (let pass = 0; pass < 200; pass++) settleDrift({ heights: limits })
   return { width, heights, limits }
 }
 
