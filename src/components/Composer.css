@@ -67,3 +67,14 @@
   stroke-linecap: round;
   stroke-linejoin: round;
 }
+
+.composer:focus-within {
+  box-shadow:
+    0 0 0 1px var(--snow-muted),
+    0 1rem 2.5rem rgb(0 0 0 / 28%);
+}
+
+.composer button:focus-visible {
+  outline: 2px solid var(--star);
+  outline-offset: 2px;
+}
