@@ -48,3 +48,17 @@
 .app {
   touch-action: pinch-zoom;
 }
+
+.hint {
+  margin: 0;
+  padding: 1rem;
+  color: var(--snow-muted);
+  text-align: center;
+  animation: hint-in 0.4s ease-out;
+}
+
+@keyframes hint-in {
+  from {
+    opacity: 0;
+  }
+}

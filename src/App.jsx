@@ -17,6 +17,7 @@ const TIMED_STATES = {
 export default function App() {
   const [state, setState] = useState('idle')
   const [question, setQuestion] = useState('')
+  const [showHint, setShowHint] = useState(false)
   const ledgeRef = useRef(null)
 
   const startHolding = useCallback(() => setState('holding'), [])
@@ -30,7 +31,12 @@ export default function App() {
   }, [state])
 
   function handleSend(text) {
-    if (state !== 'idle' || !isUnlockPhrase(text)) return
+    if (state !== 'idle') return
+    if (!isUnlockPhrase(text)) {
+      setShowHint(true)
+      return
+    }
+    setShowHint(false)
     document.activeElement?.blur() // closes the phone keyboard
     setQuestion(text.trim())
     setState('typing')
@@ -58,7 +64,9 @@ export default function App() {
           <Composer onSend={handleSend} locked={!idle} />
         </div>
       </div>
-      <div className="below" />
+      <div className="below" role="status">
+        {showHint && <p className="hint">Try asking: What is this?</p>}
+      </div>
     </main>
   )
 }
