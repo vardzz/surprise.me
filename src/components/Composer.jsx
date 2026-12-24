@@ -19,7 +19,7 @@ export default function Composer({ onSend, locked }) {
         value={value}
         onChange={(event) => setValue(event.target.value)}
         disabled={locked}
-        placeholder={locked ? '' : 'Ask: What is this?'}
+        placeholder={locked ? '' : 'Say Hello'}
         aria-label="Your message"
         autoComplete="off"
         enterKeyHint="send"
