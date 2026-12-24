@@ -47,9 +47,15 @@ function drawDrift(ctx, { heights, width }, ledge) {
   ctx.fill()
 }
 
-// `ledgeRef` points at the element the snow settles on.
-export default function SnowCanvas({ ledgeRef }) {
+// `ledgeRef` points at the element the snow settles on. `faint` dims the
+// falling flakes so they do not distract from text in front of them.
+export default function SnowCanvas({ ledgeRef, faint }) {
   const canvasRef = useRef(null)
+  const faintRef = useRef(faint)
+
+  useEffect(() => {
+    faintRef.current = faint
+  }, [faint])
 
   useEffect(() => {
     const canvas = canvasRef.current
@@ -60,6 +66,8 @@ export default function SnowCanvas({ ledgeRef }) {
     let drift = createDrift(0)
     let particles = []
     let pointer = null
+    let brightness = 1
+
     let frame = 0
     let last = performance.now()
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)')
@@ -80,6 +88,8 @@ export default function SnowCanvas({ ledgeRef }) {
       // Long gaps, such as a hidden tab, count as one short step.
       const dt = Math.min((now - last) / 1000, 0.05)
       last = now
+      const target = faintRef.current ? 0.35 : 1
+      brightness += (target - brightness) * Math.min(dt * 2, 1)
       ctx.clearRect(0, 0, width, height)
       ctx.fillStyle = SNOW
 
@@ -106,7 +116,7 @@ export default function SnowCanvas({ ledgeRef }) {
           }
         }
         if (flake.y > height + 6) recycleFlake(flake, width)
-        ctx.globalAlpha = flake.alpha
+        ctx.globalAlpha = flake.alpha * brightness
         drawDot(ctx, flake)
       }
       ctx.globalAlpha = 1

@@ -46,7 +46,7 @@ export default function App() {
 
   return (
     <main className={idle ? 'app' : 'app app-chatting'}>
-      <SnowCanvas ledgeRef={ledgeRef} />
+      <SnowCanvas ledgeRef={ledgeRef} faint={!idle} />
       <div className="stage">
         {idle ? (
           <Greeting />
