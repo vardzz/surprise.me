@@ -130,3 +130,26 @@ export function moveFlake(flake, dt, time) {
 export function recycleFlake(flake, width) {
   resetFlake(flake, width, -6)
 }
+
+const MAX_PARTICLES = 140
+const GRAVITY = 620
+
+export function flingParticles(particles, x, y, velocityX, velocityY, loose) {
+  const wanted = Math.ceil(loose / 7)
+  const count = Math.min(wanted, 14, MAX_PARTICLES - particles.length)
+  for (let i = 0; i < count; i++) {
+    particles.push({
+      x: x + between(-14, 14),
+      y: y - between(0, 12),
+      vx: clamp(velocityX * 0.35, -320, 320) + between(-70, 70),
+      vy: clamp(velocityY * 0.25, -200, 60) - between(60, 210),
+      radius: between(1, 3),
+    })
+  }
+}
+
+export function moveParticle(particle, dt) {
+  particle.vy += GRAVITY * dt
+  particle.x += particle.vx * dt
+  particle.y += particle.vy * dt
+}
