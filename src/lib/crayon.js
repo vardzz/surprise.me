@@ -41,3 +41,27 @@ export function wobblyLine(points, seed, amount = 1.8) {
   }
   return smooth(shaken)
 }
+
+// Uneven, and overshoots its own start the way a hand-drawn circle does.
+export function wobblyCircle(cx, cy, radius, seed) {
+  const shake = createShake(seed)
+  const points = Array.from({ length: 17 }, (_, i) => {
+    const angle = -1.9 + (i / 15) * Math.PI * 2
+    const r = radius * (1 + shake(0.065))
+    return [cx + Math.cos(angle) * r, cy + Math.sin(angle) * r]
+  })
+  return smooth(points)
+}
+
+// Zigzag colouring-in between a top edge and a bottom edge: [left, right, y].
+export function scribble(top, bottom, seed) {
+  const shake = createShake(seed)
+  const rows = Math.max(3, Math.round((bottom[2] - top[2]) / 7))
+  const points = Array.from({ length: rows + 1 }, (_, i) => {
+    const t = i / rows
+    const side = i % 2
+    const x = top[side] + (bottom[side] - top[side]) * t
+    return [x + shake(3), top[2] + (bottom[2] - top[2]) * t + shake(1.5)]
+  })
+  return 'M' + points.map(([x, y]) => `${round(x)} ${round(y)}`).join('L')
+}
