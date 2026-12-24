@@ -1,0 +1,27 @@
+.app {
+  display: flex;
+  flex-direction: column;
+}
+
+.stage {
+  flex: 1 1 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+
+.dock {
+  flex: none;
+  width: 100%;
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 3.5rem max(1rem, env(safe-area-inset-right)) 0
+    max(1rem, env(safe-area-inset-left));
+}
+
+/* Holds the composer mid-screen. It closes later so the composer can sink. */
+.below {
+  flex: 1.15 1 0;
+  min-height: calc(1.25rem + env(safe-area-inset-bottom));
+}
