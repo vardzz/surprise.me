@@ -1,0 +1,28 @@
+// Snow that settles on the composer is a height map: one height in pixels per
+// column along its top edge. These helpers change the arrays in place, so the
+// animation loop allocates nothing per frame.
+
+export const COLUMN_WIDTH = 4
+export const MAX_DRIFT = 30
+
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value))
+
+// How deep each column may get: uneven like real snow, tapered at both ends.
+function driftLimit(x, width) {
+  const waves =
+    0.76 +
+    0.13 * Math.sin(x * 0.021 + 0.8) +
+    0.07 * Math.sin(x * 0.053 + 2.1) +
+    0.04 * Math.sin(x * 0.117)
+  const edge = clamp(Math.min(x, width - x) / 46, 0, 1)
+  return MAX_DRIFT * waves * Math.sqrt(edge * (2 - edge))
+}
+
+export function createDrift(width) {
+  const columns = Math.max(2, Math.ceil(width / COLUMN_WIDTH) + 1)
+  const heights = new Float32Array(columns)
+  const limits = Float32Array.from(heights, (_, i) =>
+    driftLimit(Math.min(i * COLUMN_WIDTH, width), width),
+  )
+  return { width, heights, limits }
+}
