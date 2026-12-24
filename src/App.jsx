@@ -15,7 +15,7 @@ const FADE_MS = 2000
 // idle → typing → replying → holding → finale
 const TIMED_STATES = {
   typing: { next: 'replying', after: 1500 },
-  holding: { next: 'finale', after: 6000 },
+  holding: { next: 'finale', after: 1000 },
 }
 
 export default function App() {

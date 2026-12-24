@@ -57,7 +57,7 @@
   font-style: italic;
   color: var(--star);
   text-align: center;
-  animation: rise 0.8s 0.4s ease-out backwards;
+  animation: rise 0.4s ease-out backwards;
 }
 
 @keyframes rise {
