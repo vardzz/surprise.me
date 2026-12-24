@@ -25,3 +25,10 @@
   flex: 1.15 1 0;
   min-height: calc(1.25rem + env(safe-area-inset-bottom));
 }
+
+.stage,
+.dock,
+.below {
+  position: relative;
+  z-index: 1;
+}
