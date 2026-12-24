@@ -1,0 +1,28 @@
+.crayon {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1 1.1;
+  stroke-dashoffset: 1.05;
+  opacity: 0;
+  animation: draw var(--time) var(--delay) ease-in-out forwards;
+}
+
+@keyframes draw {
+  1% {
+    opacity: var(--ink, 1);
+  }
+
+  to {
+    opacity: var(--ink, 1);
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crayon {
+    animation: none;
+    opacity: var(--ink, 1);
+    stroke-dashoffset: 0;
+  }
+}

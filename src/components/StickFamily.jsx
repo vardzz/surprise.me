@@ -1,0 +1,121 @@
+import { scribble, wobblyCircle, wobblyLine } from '../lib/crayon.js'
+import './StickFamily.css'
+
+// Drawn in a 560 x 420 box with everyone's feet at y = 375.
+const FEET = 375
+const LINE = '#F1F3F7'
+
+const line = (points, seed, color = LINE, width = 5) => ({
+  d: wobblyLine(points, seed),
+  color,
+  width,
+  time: 0.4,
+})
+const color = (top, bottom, seed, tint) => ({
+  d: scribble(top, bottom, seed),
+  color: tint,
+  width: 8,
+  time: 0.8,
+  ink: 0.85,
+})
+
+function face(x, y, r, seed) {
+  const eye = (side) => ({
+    ...line([[x + side * r * 0.36, y - r * 0.28], [x + side * r * 0.36, y - r * 0.1]], seed),
+    time: 0.12,
+  })
+  const smile = Array.from({ length: 7 }, (_, i) => {
+    const angle = Math.PI * (0.92 - (i / 6) * 0.84)
+    return [x + Math.cos(angle) * r * 0.62, y + r * 0.08 + Math.sin(angle) * r * 0.5]
+  })
+  return [
+    { d: wobblyCircle(x, y, r, seed), color: LINE, width: 5, time: 0.6 },
+    eye(-1),
+    eye(1),
+    { ...line(smile, seed + 3, '#FF8C7A'), d: wobblyLine(smile, seed + 3, 0.6) },
+  ]
+}
+
+const legs = (x, hip, spread, seed) => [
+  line([[x - spread * 0.4, hip], [x - spread, FEET], [x - spread - 10, FEET]], seed),
+  line([[x + spread * 0.4, hip], [x + spread, FEET], [x + spread + 10, FEET]], seed + 1),
+]
+
+// Where each pair holds hands.
+const DADDY_MOMMY = [153, 248]
+const MOMMY_JEJE = [296, 282]
+
+const FIGURES = [
+  {
+    name: 'Daddy',
+    x: 80,
+    strokes: [
+      ...face(80, 96, 31, 11),
+      line([[52, 80], [56, 58], [66, 70], [74, 52], [84, 67], [95, 53], [100, 70], [109, 82]], 12, '#B9794A', 7),
+      line([[80, 128], [80, 262]], 13),
+      color([56, 104, 146], [60, 100, 258], 14, '#5FA873'),
+      line([[80, 156], [44, 196], [26, 238]], 15),
+      line([[80, 156], [122, 204], DADDY_MOMMY], 16),
+      ...legs(80, 262, 22, 17),
+    ],
+  },
+  {
+    name: 'Mommy',
+    x: 226,
+    strokes: [
+      ...face(226, 134, 29, 21),
+      line([[226, 104], [198, 112], [190, 146], [194, 180], [184, 212]], 22, '#B9794A', 9),
+      line([[226, 104], [254, 112], [262, 146], [258, 180], [268, 212]], 23, '#B9794A', 9),
+      line([[214, 172], [180, 304], [272, 304], [238, 172], [214, 172]], 24, '#E8665C'),
+      color([214, 238, 178], [184, 268, 300], 25, '#C8453C'),
+      line([[214, 190], [176, 222], DADDY_MOMMY], 26),
+      line([[238, 190], [274, 236], MOMMY_JEJE], 27),
+      ...legs(226, 306, 18, 28),
+    ],
+  },
+]
+
+// Give every stroke its turn: one figure finishes before the next begins.
+const START = 2.2
+const PACE = 0.55
+let clock = START
+
+const drawing = FIGURES.map((figure) => ({
+  ...figure,
+  strokes: figure.strokes.map((stroke) => {
+    const delay = clock
+    clock += stroke.time * PACE
+    return { ...stroke, delay }
+  }),
+}))
+
+function Crayon({ stroke }) {
+  return (
+    <path
+      className="crayon"
+      d={stroke.d}
+      pathLength="1"
+      stroke={stroke.color}
+      strokeWidth={stroke.width}
+      style={{
+        '--delay': `${stroke.delay.toFixed(2)}s`,
+        '--time': `${stroke.time}s`,
+        '--ink': stroke.ink ?? 1,
+      }}
+    />
+  )
+}
+
+export default function StickFamily({ transform }) {
+  return (
+    <g transform={transform}>
+      {drawing.map((figure) => (
+        <g key={figure.name}>
+          {figure.strokes.map((stroke) => (
+            <Crayon key={stroke.d} stroke={stroke} />
+          ))}
+        </g>
+      ))}
+    </g>
+  )
+}
