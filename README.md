@@ -19,6 +19,7 @@ Then open http://localhost:5173.
 | Command           | What it does      |
 | ----------------- | ----------------- |
 | `npm run lint`    | Lint              |
+| `npm test`        | Unit tests        |
 | `npm run build`   | Production build  |
 | `npm run preview` | Serve the build   |
 
