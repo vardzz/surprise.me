@@ -23,4 +23,8 @@ Then open http://localhost:5173.
 | `npm run build`   | Production build  |
 | `npm run preview` | Serve the build   |
 
+## Deploy on Vercel
+
+Configured via `vercel.json` as a static Vite build (`dist/`), with SPA rewrites and `X-Robots-Tag: noindex, nofollow`. Import the repository in Vercel or run `npx vercel --prod` from this folder.
+
 `PLAN.md` holds the spec and phases. `AGENTS.md` holds the working rules.
