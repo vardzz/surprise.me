@@ -4,8 +4,11 @@ import {
   createDrift,
   createFlakes,
   depositSnow,
+  flingParticles,
   growDrift,
   moveFlake,
+  moveParticle,
+  plowDrift,
   recycleFlake,
   settleDrift,
 } from '../lib/snowPhysics.js'
@@ -13,6 +16,9 @@ import './SnowCanvas.css'
 
 const SNOW = '#F1F3F7'
 const CORNER_RADIUS = 28
+// How far above and below the composer's edge a pointer still touches snow.
+const REACH_ABOVE = 40
+const REACH_BELOW = 14
 
 // The composer's corners are round, so its edge drops away at both ends.
 function ledgeDrop(x, width) {
@@ -51,6 +57,8 @@ export default function SnowCanvas({ ledgeRef }) {
     let height = 0
     let flakes = []
     let drift = createDrift(0)
+    let particles = []
+    let pointer = null
     let frame = 0
     let last = performance.now()
 
@@ -96,15 +104,59 @@ export default function SnowCanvas({ ledgeRef }) {
       }
       ctx.globalAlpha = 1
       drawDrift(ctx, drift, ledge)
+
+      for (const particle of particles) {
+        moveParticle(particle, dt)
+        drawDot(ctx, particle)
+      }
+      particles = particles.filter((particle) => particle.y < height + 6)
       frame = requestAnimationFrame(tick)
+    }
+
+    function handlePointerDown(event) {
+      pointer = { x: event.clientX, y: event.clientY, time: event.timeStamp }
+      push(event.clientX, event.clientY, 0, 0)
+    }
+
+    function handlePointerMove(event) {
+      const { clientX: x, clientY: y, timeStamp: time } = event
+      if (pointer) {
+        const seconds = Math.max((time - pointer.time) / 1000, 0.008)
+        push(x, y, (x - pointer.x) / seconds, (y - pointer.y) / seconds)
+      }
+      pointer = { x, y, time }
+    }
+
+    function handlePointerEnd() {
+      pointer = null
+    }
+
+    function push(x, y, velocityX, velocityY) {
+      const ledge = ledgeRef.current.getBoundingClientRect()
+      // Use the whole movement: a fast swipe can jump right over the drift.
+      const top = Math.min(y, pointer.y)
+      const bottom = Math.max(y, pointer.y)
+      if (bottom < ledge.top - REACH_ABOVE || top > ledge.top + REACH_BELOW) {
+        return
+      }
+      const loose = plowDrift(drift, pointer.x - ledge.left, x - ledge.left)
+      flingParticles(particles, x, ledge.top, velocityX, velocityY, loose)
     }
 
     resize()
     window.addEventListener('resize', resize)
+    window.addEventListener('pointerdown', handlePointerDown)
+    window.addEventListener('pointermove', handlePointerMove)
+    window.addEventListener('pointerup', handlePointerEnd)
+    window.addEventListener('pointercancel', handlePointerEnd)
     frame = requestAnimationFrame(tick)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('resize', resize)
+      window.removeEventListener('pointerdown', handlePointerDown)
+      window.removeEventListener('pointermove', handlePointerMove)
+      window.removeEventListener('pointerup', handlePointerEnd)
+      window.removeEventListener('pointercancel', handlePointerEnd)
     }
   }, [ledgeRef])
 
