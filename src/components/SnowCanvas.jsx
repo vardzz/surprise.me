@@ -59,6 +59,8 @@ export default function SnowCanvas({ ledgeRef, faint }) {
 
   useEffect(() => {
     const canvas = canvasRef.current
+    // Kept here because React clears the ref before this effect is cleaned up.
+    const ledgeElement = ledgeRef.current
     const ctx = canvas.getContext('2d')
     let width = 0
     let height = 0
@@ -94,7 +96,7 @@ export default function SnowCanvas({ ledgeRef, faint }) {
       ctx.fillStyle = SNOW
 
       // Measured every frame because the composer moves when the chat opens.
-      const ledge = ledgeRef.current.getBoundingClientRect()
+      const ledge = ledgeElement.getBoundingClientRect()
       // With reduced motion the snow has already fallen; only a push moves it.
       const still = motionQuery.matches
       if (drift.width !== ledge.width) {
@@ -149,7 +151,7 @@ export default function SnowCanvas({ ledgeRef, faint }) {
     }
 
     function push(x, y, velocityX, velocityY) {
-      const ledge = ledgeRef.current.getBoundingClientRect()
+      const ledge = ledgeElement.getBoundingClientRect()
       // Use the whole movement: a fast swipe can jump right over the drift.
       const top = Math.min(y, pointer.y)
       const bottom = Math.max(y, pointer.y)
