@@ -3,16 +3,16 @@ import { isUnlockPhrase } from './isUnlockPhrase.js'
 
 describe('isUnlockPhrase', () => {
   it.each([
-    'What is this?',
-    'what is this',
-    'WHAT IS THIS?',
-    '  what   is\tthis ?  ',
-    'What is this??',
+    'Hello',
+    'hello',
+    'HELLO',
+    '  hello  ',
+    'Hello!',
   ])('accepts %j', (text) => {
     expect(isUnlockPhrase(text)).toBe(true)
   })
 
-  it.each(['', '   ', '?', 'hello', 'what is that?', 'whatisthis', 'so what is this?'])(
+  it.each(['', '   ', '!', 'hi', 'hello there', 'what is this?', 'hell'])(
     'rejects %j',
     (text) => {
       expect(isUnlockPhrase(text)).toBe(false)
