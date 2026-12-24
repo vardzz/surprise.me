@@ -1,9 +1,26 @@
+import { useLayoutEffect, useRef } from 'react'
 import TypingIndicator from './TypingIndicator.jsx'
 import './ChatThread.css'
 
 export default function ChatThread({ question, words, typing, complete }) {
+  const threadRef = useRef(null)
+  const followRef = useRef(true)
+
+  useLayoutEffect(() => {
+    const thread = threadRef.current
+    if (followRef.current) thread.scrollTop = thread.scrollHeight
+  }, [words.length])
+
+  // Stop following while she scrolls up to reread; resume near the end.
+  function handleScroll() {
+    const thread = threadRef.current
+    const remaining =
+      thread.scrollHeight - thread.scrollTop - thread.clientHeight
+    followRef.current = remaining < 60
+  }
+
   return (
-    <div className="thread">
+    <div className="thread" ref={threadRef} onScroll={handleScroll}>
       <div className="thread-column">
         <p className="question">{question}</p>
         <div className="reply" aria-live="polite" aria-busy={!complete}>
