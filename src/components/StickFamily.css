@@ -26,3 +26,23 @@
     stroke-dashoffset: 0;
   }
 }
+
+.crayon-name {
+  fill: var(--snow);
+  font-family: var(--font-drawing);
+  font-size: 33px;
+  text-anchor: middle;
+  animation: name-in 0.6s var(--delay) ease-out backwards;
+}
+
+@keyframes name-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .crayon-name {
+    animation: none;
+  }
+}

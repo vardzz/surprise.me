@@ -115,6 +115,7 @@ const drawing = FIGURES.map((figure) => ({
     clock += stroke.time * PACE
     return { ...stroke, delay }
   }),
+  nameDelay: clock,
 }))
 
 function Crayon({ stroke }) {
@@ -142,6 +143,14 @@ export default function StickFamily({ transform }) {
           {figure.strokes.map((stroke) => (
             <Crayon key={stroke.d} stroke={stroke} />
           ))}
+          <text
+            className="crayon-name"
+            x={figure.x}
+            y={FEET + 36}
+            style={{ '--delay': `${figure.nameDelay.toFixed(2)}s` }}
+          >
+            {figure.name}
+          </text>
         </g>
       ))}
     </g>
